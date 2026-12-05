@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://personnage_pose_T.glb" id="1_model"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sol"]
+size = Vector2(10, 10)
+
+[node name="PersonnagePoseT" type="Node3D"]
+
+[node name="Modele" parent="." instance=ExtResource("1_model")]
+
+[node name="Sol" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_sol")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 2.7)
+current = true
+
+[node name="Soleil" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707, 0.707, 0, -0.707, 0.707, 0, 5, 0)
+light_energy = 1.2
+shadow_enabled = true
